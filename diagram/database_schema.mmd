@@ -1,0 +1,192 @@
+%% Database schema: PostgreSQL (Render) + pgvector
+%% Migrations: database_migrations/001_initial_schema.sql … 004_answer_cache.sql
+erDiagram
+    documents {
+        uuid id PK
+        text filename
+        text file_type "pdf | png | jpg | tiff | xlsx | csv ..."
+        bigint file_size_bytes
+        text file_hash "SHA-256, exact-duplicate check"
+        text storage_path "uploads/uuid/file"
+        integer page_count
+        text status "queued | processing | completed | failed"
+        uuid duplicate_of_document_id FK "self: exact re-upload"
+        text error_message
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    document_pages {
+        bigint id PK
+        uuid document_id FK
+        integer page_number "UNIQUE with document_id"
+        text source "text_layer | ocr | sheet ..."
+        text text "extracted text"
+        text ocr_engine "paddleocr | indra | indra_easyocr ..."
+        numeric mean_confidence
+        tsvector search_vector "full-text (GIN)"
+    }
+
+    invoices {
+        uuid id PK
+        uuid document_id FK
+        integer invoice_index "UNIQUE with document_id"
+        integer page_start
+        integer page_end
+        text invoice_number
+        text invoice_date "as printed"
+        date invoice_date_parsed "only when unambiguous"
+        text supplier_name
+        text supplier_basis "letterhead | explicit_label | payment_details ..."
+        text customer_name
+        numeric subtotal
+        numeric tax "printed amount, never calculated"
+        numeric tax_rate
+        numeric total
+        text currency
+        jsonb field_details "per field: value, status, evidence, original_value, confirmed_by"
+        text_array uncertain_fields
+        text_array missing_fields
+        text status "passed | needs_review | failed"
+        boolean requires_review
+        jsonb review_reasons
+        timestamptz reviewed_at
+        text reviewed_by
+        text duplicate_key "normalized supplier + number"
+        uuid duplicate_of_invoice_id FK "self: same invoice elsewhere"
+        text extraction_model "model that answered (incl. fallback)"
+        timestamptz indexed_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    line_items {
+        bigint id PK
+        uuid invoice_id FK
+        integer line_no "UNIQUE with invoice_id"
+        text description
+        numeric quantity
+        numeric unit_price
+        numeric amount
+        text evidence
+        text_array uncertain_fields
+    }
+
+    validation_issues {
+        bigint id PK
+        uuid invoice_id FK
+        text code "LINE_ITEMS_SUBTOTAL_MISMATCH, TOTAL_MISMATCH ..."
+        text field
+        text severity "error | warning"
+        text message
+        timestamptz created_at
+    }
+
+    corrections {
+        bigint id PK
+        uuid invoice_id FK
+        bigint line_item_id FK "nullable"
+        text field
+        jsonb old_value
+        jsonb new_value "equal to old_value = confirmed as correct"
+        text corrected_by
+        text reason
+        timestamptz created_at
+    }
+
+    processing_jobs {
+        uuid id PK
+        uuid document_id FK
+        text status "queued | running | succeeded | failed"
+        text current_stage "ingestion | extraction | validation | storage | indexing"
+        integer attempt
+        integer max_attempts
+        text error_message
+        timestamptz queued_at "future = retry delay"
+        timestamptz started_at
+        timestamptz finished_at
+        timestamptz updated_at "heartbeat"
+    }
+
+    processing_events {
+        bigint id PK
+        uuid document_id FK
+        uuid job_id FK "nullable"
+        text stage
+        text status "started | succeeded | failed | skipped"
+        integer duration_ms
+        jsonb details
+        timestamptz created_at
+    }
+
+    document_chunks {
+        bigint id PK
+        uuid document_id FK
+        uuid invoice_id FK "nullable"
+        integer page_number
+        integer chunk_index "UNIQUE with document_id"
+        text chunk_type "invoice_summary | page_text"
+        text content
+        vector_768 embedding "pgvector, HNSW cosine index"
+        text embedding_model "gemini-embedding-2"
+        tsvector search_vector "full-text (GIN)"
+        timestamptz created_at
+    }
+
+    conversations {
+        uuid id PK
+        text title
+        text summary "running summary of older turns"
+        integer summarized_until
+        uuid_array focus_document_ids "documents being discussed (max 3)"
+        integer message_count
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    conversation_messages {
+        bigint id PK
+        uuid conversation_id FK
+        integer seq "UNIQUE with conversation_id"
+        text role "user | assistant"
+        text content
+        text standalone_question "rewritten follow-up"
+        jsonb sources "cited passages"
+        text answer_source "generated | cache | memory"
+        timestamptz created_at
+    }
+
+    answer_cache {
+        bigint id PK
+        text question
+        text question_normalized "exact-match lookup"
+        vector_768 embedding "similar-question lookup"
+        text scope_key "search mode + filters"
+        text answer
+        jsonb sources
+        text model
+        integer hit_count
+        timestamptz last_hit_at
+        timestamptz created_at "fresh only if newer than data changes"
+    }
+
+    schema_migrations {
+        text version PK
+        timestamptz applied_at
+    }
+
+    documents ||--o{ document_pages : "has pages"
+    documents ||--o{ invoices : "contains"
+    documents ||--o{ processing_jobs : "queued as"
+    documents ||--o{ processing_events : "history"
+    documents ||--o{ document_chunks : "indexed as"
+    documents |o--o{ documents : "duplicate of"
+    processing_jobs |o--o{ processing_events : "logs"
+    invoices ||--o{ line_items : "has"
+    invoices ||--o{ validation_issues : "flagged with"
+    invoices ||--o{ corrections : "corrected by"
+    invoices |o--o{ document_chunks : "summarized in"
+    invoices |o--o{ invoices : "duplicate of"
+    line_items |o--o{ corrections : "line corrected"
+    conversations ||--o{ conversation_messages : "contains"
+    conversations }o..o{ documents : "focus (ids, no FK)"

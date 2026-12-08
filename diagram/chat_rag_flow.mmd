@@ -1,0 +1,27 @@
+%% Chat (RAG) flow: POST /ask
+flowchart TD
+    Q(["User question<br/>+ conversation id"]) --> MEM["Load memory<br/>running summary + recent messages<br/>+ documents in focus"]
+    MEM --> UND{"Follow-up?"}
+    UND -- "yes" --> RW["Rewrite to a standalone question (LLM)<br/>'and the tax?' → 'What is the tax of invoice 01234?'<br/>about the conversation only? about focus documents?"]
+    UND -- "no (first question)" --> NAMED
+    RW --> META{"Only about the<br/>conversation?<br/>('thanks', 'what did you say?')"}
+    META -- "yes" --> ANS
+    META -- "no" --> NAMED["Named documents?<br/>invoice number / file name in the question<br/>→ search only those documents"]
+
+    NAMED --> CACHE_X{"Exact same question<br/>cached and still fresh?"}
+    CACHE_X -- "hit" --> OUT
+    CACHE_X -- "miss" --> PAR
+
+    subgraph PAR["In parallel"]
+        direction LR
+        SIM["Similar cached questions<br/>cosine ≥ 0.85 · same invoice numbers<br/>+ LLM 'same meaning?' check"]
+        SEARCH["Hybrid search<br/>keyword (tsvector) + semantic (pgvector)<br/>merged by reciprocal rank fusion"]
+    end
+    PAR --> HIT{"Same-meaning<br/>answer found?"}
+    HIT -- "yes" --> OUT
+    HIT -- "no" --> VAL["+ live validation passages<br/>current status · review reasons<br/>manual corrections · confirmations"]
+    VAL --> ANS["Answer (LLM via gateway)<br/>only from passages · cite [n]<br/>corrected values win · say 'not found'<br/>never invent"]
+    ANS --> STORE["Store in answer cache<br/>(cleared when a document changes)"]
+    STORE --> OUT(["Answer + sources<br/>grouped per document"])
+    OUT --> SAVE["Save the turn (one statement)<br/>update focus documents"]
+    SAVE --> SUM["Background: summarize older<br/>messages when the history<br/>exceeds the token budget"]

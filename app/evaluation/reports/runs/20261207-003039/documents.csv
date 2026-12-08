@@ -1,0 +1,4 @@
+file,kind,format,variant,scenario,expected_outcome,outcome,status,fields_correct,wrong_fields,line_items_correct,attempts,failed_stage,processing_seconds,latency_seconds,ingestion_seconds,extraction_seconds,validation_seconds,storage_seconds,indexing_seconds,error
+evaltest_invoice_a.pdf,labeled,pdf,uploaded,,processed,processed,PASSED,9/9,,1/1,1,,16.299,21.398,2.44,1.83,0.514,1.548,4.11,
+evaltest_invoice_b.xlsx,labeled,xlsx,uploaded,,processed,processed,PASSED,9/9,,8/8,1,,17.193,20.65,2.73,2.49,0.509,1.522,4.15,
+evaltest_invoice_c.png,uploaded,png,uploaded,,,processed,PASSED,,,,1,,26.661,28.606,12.12,2.52,0.545,1.556,4.03,

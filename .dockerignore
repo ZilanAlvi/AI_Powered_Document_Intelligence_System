@@ -1,0 +1,70 @@
+# The image only needs app/ (backend code), requirements.txt
+# and database_migrations/. Everything else stays out of the build context.
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.installed.cfg
+build/
+dist/
+wheels/
+.pytest_cache/
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+genv/
+enterprise_env/
+tenvv/
+
+# ---------- Frontends (run separately with npm, not in the backend image) ----------
+**/node_modules/
+app/UI/
+app/evaluation/UI/
+
+# ---------- Runtime data and test material ----------
+uploads/
+processed_data/
+DATA/
+demo_test_files/
+app/evaluation/.work/
+app/evaluation/dataset/files/
+app/evaluation/dataset/bangla/
+
+# ---------- Docs and media ----------
+video/
+demo_video/
+diagram/
+*.md
+!app/**/*.md
+*.png
+*.jpg
+
+# ---------- Git, IDE and local tools ----------
+.git/
+.gitignore
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.logfire/
+commands.md
+*.log
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Backup of the files before comments were removed (local only) ----------
+backup/

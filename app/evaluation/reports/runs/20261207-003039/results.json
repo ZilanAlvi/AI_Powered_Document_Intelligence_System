@@ -1,0 +1,920 @@
+{
+  "started": "2026-12-07T00:30:39",
+  "model": "gemini-3.5-flash-lite",
+  "inputs": {
+    "files": 3,
+    "golden_dataset": true,
+    "labeled_files": 2,
+    "expected_status": 2,
+    "questions": 3,
+    "questions_with_relevant_files": 2,
+    "questions_with_context_facts": 1,
+    "questions_with_expected": 2,
+    "metrics": {
+      "processing": true,
+      "extraction": true,
+      "validation_status": true,
+      "faithfulness": true,
+      "context_precision": true,
+      "context_recall": true,
+      "answer_correctness": true
+    },
+    "warnings": [
+      "1 file(s) without golden values (processing metrics only): invoice_c.png"
+    ],
+    "source": "uploaded files"
+  },
+  "rounds": [
+    {
+      "workers": 4,
+      "rows": [
+        {
+          "file": "evaltest_invoice_a.pdf",
+          "kind": "labeled",
+          "format": "pdf",
+          "variant": "uploaded",
+          "scenario": null,
+          "expected_outcome": "processed",
+          "outcome": "processed",
+          "attempts": 1,
+          "error": null,
+          "failed_stage": null,
+          "processing_seconds": 16.298841,
+          "latency_seconds": 21.398494,
+          "ingestion_seconds": 2.44,
+          "extraction_seconds": 1.83,
+          "validation_seconds": 0.514,
+          "storage_seconds": 1.548,
+          "indexing_seconds": 4.11,
+          "fields_correct": "9/9",
+          "wrong_fields": "",
+          "line_items_correct": "1/1",
+          "status": "PASSED"
+        },
+        {
+          "file": "evaltest_invoice_b.xlsx",
+          "kind": "labeled",
+          "format": "xlsx",
+          "variant": "uploaded",
+          "scenario": null,
+          "expected_outcome": "processed",
+          "outcome": "processed",
+          "attempts": 1,
+          "error": null,
+          "failed_stage": null,
+          "processing_seconds": 17.192867,
+          "latency_seconds": 20.6502,
+          "ingestion_seconds": 2.73,
+          "extraction_seconds": 2.49,
+          "validation_seconds": 0.509,
+          "storage_seconds": 1.522,
+          "indexing_seconds": 4.15,
+          "fields_correct": "9/9",
+          "wrong_fields": "",
+          "line_items_correct": "8/8",
+          "status": "PASSED"
+        },
+        {
+          "file": "evaltest_invoice_c.png",
+          "kind": "uploaded",
+          "format": "png",
+          "variant": "uploaded",
+          "scenario": null,
+          "expected_outcome": null,
+          "outcome": "processed",
+          "attempts": 1,
+          "error": null,
+          "failed_stage": null,
+          "processing_seconds": 26.660637,
+          "latency_seconds": 28.606426,
+          "ingestion_seconds": 12.12,
+          "extraction_seconds": 2.52,
+          "validation_seconds": 0.545,
+          "storage_seconds": 1.556,
+          "indexing_seconds": 4.03,
+          "status": "PASSED"
+        }
+      ],
+      "extraction": {
+        "documents": 2,
+        "precision": {
+          "overall": {
+            "precision": 1.0,
+            "tp": 18,
+            "fp": 0,
+            "extracted": 18
+          },
+          "per_field": {
+            "invoice_number": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "invoice_date": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "supplier_name": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "customer_name": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "currency": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "subtotal": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "tax": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "tax_rate": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            },
+            "total": {
+              "precision": 1.0,
+              "tp": 2,
+              "fp": 0,
+              "extracted": 2
+            }
+          },
+          "line_items": {
+            "precision": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "extracted": 9
+          }
+        },
+        "recall": {
+          "overall": {
+            "recall": 1.0,
+            "tp": 18,
+            "fn": 0,
+            "printed": 18
+          },
+          "per_field": {
+            "invoice_number": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "invoice_date": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "supplier_name": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "customer_name": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "currency": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "subtotal": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "tax": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "tax_rate": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            },
+            "total": {
+              "recall": 1.0,
+              "tp": 2,
+              "fn": 0,
+              "printed": 2
+            }
+          },
+          "line_items": {
+            "recall": 1.0,
+            "tp": 9,
+            "fn": 0,
+            "printed": 9
+          }
+        },
+        "f1": 1.0,
+        "f1_per_field": {
+          "invoice_number": 1.0,
+          "invoice_date": 1.0,
+          "supplier_name": 1.0,
+          "customer_name": 1.0,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "tax_rate": 1.0,
+          "total": 1.0
+        },
+        "line_items_f1": 1.0,
+        "faithfulness": {
+          "hallucination_rate": null,
+          "faithfulness": null,
+          "absent_fields": 0,
+          "invented_fields": 0,
+          "per_field": {},
+          "line_items": {
+            "extracted": 9,
+            "invented": 0,
+            "invented_rate": 0.0
+          },
+          "examples": []
+        }
+      },
+      "field_accuracy": {
+        "invoice_number": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "invoice_date": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "supplier_name": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "customer_name": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "currency": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "subtotal": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "tax": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "tax_rate": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "total": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        },
+        "_overall": {
+          "accuracy": 1.0,
+          "correct": 18,
+          "scored": 18
+        },
+        "_documents_fully_correct": {
+          "accuracy": 1.0,
+          "correct": 2,
+          "scored": 2
+        }
+      },
+      "field_accuracy_generated": {
+        "invoice_number": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "invoice_date": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "supplier_name": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "customer_name": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "currency": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "subtotal": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "tax": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "tax_rate": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "total": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "_overall": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        },
+        "_documents_fully_correct": {
+          "accuracy": null,
+          "correct": 0,
+          "scored": 0
+        }
+      },
+      "field_accuracy_by_format": {
+        "pdf": {
+          "accuracy": 1.0,
+          "correct": 9,
+          "scored": 9
+        },
+        "xlsx": {
+          "accuracy": 1.0,
+          "correct": 9,
+          "scored": 9
+        }
+      },
+      "line_items": {
+        "documents": 2,
+        "count_correct": 1.0,
+        "items_expected": 9,
+        "items_predicted": 9,
+        "items_correct": 9,
+        "item_accuracy": 1.0,
+        "field_accuracy": {
+          "description": 1.0,
+          "quantity": 1.0,
+          "unit_price": 1.0,
+          "amount": 1.0
+        }
+      },
+      "status_accuracy": 1.0,
+      "status_confusion": {
+        "PASSED -> PASSED": 2
+      },
+      "outcomes": {
+        "uploaded": 3,
+        "rejected_at_upload": 0,
+        "accepted": 3,
+        "processed": 3,
+        "failed": 0,
+        "unfinished": 0,
+        "success_rate": 1.0,
+        "failure_rate": 0.0,
+        "valid_invoices": 2,
+        "valid_invoice_success_rate": 1.0,
+        "expected_outcome_match": 1.0,
+        "retried_documents": 0
+      },
+      "timing": {
+        "ingestion": {
+          "count": 3,
+          "mean": 5.76,
+          "median": 2.73,
+          "p95": 19.63,
+          "min": 2.44,
+          "max": 12.12
+        },
+        "extraction": {
+          "count": 3,
+          "mean": 2.28,
+          "median": 2.49,
+          "p95": 2.54,
+          "min": 1.83,
+          "max": 2.52
+        },
+        "validation": {
+          "count": 3,
+          "mean": 0.52,
+          "median": 0.51,
+          "p95": 0.57,
+          "min": 0.51,
+          "max": 0.55
+        },
+        "storage": {
+          "count": 3,
+          "mean": 1.54,
+          "median": 1.55,
+          "p95": 1.56,
+          "min": 1.52,
+          "max": 1.56
+        },
+        "indexing": {
+          "count": 3,
+          "mean": 4.1,
+          "median": 4.11,
+          "p95": 4.18,
+          "min": 4.03,
+          "max": 4.15
+        },
+        "processing": {
+          "count": 3,
+          "mean": 20.05,
+          "median": 17.19,
+          "p95": 34.23,
+          "min": 16.3,
+          "max": 26.66
+        },
+        "latency_upload_to_done": {
+          "count": 3,
+          "mean": 23.55,
+          "median": 21.4,
+          "p95": 34.37,
+          "min": 20.65,
+          "max": 28.61
+        }
+      },
+      "timing_by_format": {
+        "pdf": {
+          "count": 1,
+          "mean": 16.3,
+          "median": 16.3,
+          "p95": 16.3,
+          "min": 16.3,
+          "max": 16.3
+        },
+        "png": {
+          "count": 1,
+          "mean": 26.66,
+          "median": 26.66,
+          "p95": 26.66,
+          "min": 26.66,
+          "max": 26.66
+        },
+        "xlsx": {
+          "count": 1,
+          "mean": 17.19,
+          "median": 17.19,
+          "p95": 17.19,
+          "min": 17.19,
+          "max": 17.19
+        }
+      },
+      "throughput": {
+        "workers": 4,
+        "documents": 3,
+        "upload_seconds": 5.6,
+        "processing_span_seconds": 32.3,
+        "documents_per_minute": 5.57
+      },
+      "errors": {},
+      "scores": [
+        {
+          "fields": {
+            "invoice_number": {
+              "expected": "EV-2026022",
+              "predicted": "EV-2026022",
+              "correct": true
+            },
+            "invoice_date": {
+              "expected": "04.06.2026",
+              "predicted": "04.06.2026",
+              "correct": true
+            },
+            "supplier_name": {
+              "expected": "Atlas Logistics GmbH",
+              "predicted": "Atlas Logistics GmbH",
+              "correct": true
+            },
+            "customer_name": {
+              "expected": "Kestrel Engineering",
+              "predicted": "Kestrel Engineering",
+              "correct": true
+            },
+            "currency": {
+              "expected": "BDT",
+              "predicted": "BDT",
+              "correct": true
+            },
+            "subtotal": {
+              "expected": 1910.0,
+              "predicted": 1910,
+              "correct": true
+            },
+            "tax": {
+              "expected": 286.5,
+              "predicted": 286.5,
+              "correct": true
+            },
+            "tax_rate": {
+              "expected": 15.0,
+              "predicted": 15,
+              "correct": true
+            },
+            "total": {
+              "expected": 2196.5,
+              "predicted": 2196.5,
+              "correct": true
+            }
+          },
+          "fields_correct": 9,
+          "fields_scored": 9,
+          "all_fields_correct": true,
+          "line_items": {
+            "expected": 1,
+            "predicted": 1,
+            "count_correct": true,
+            "correct_items": 1,
+            "item_accuracy": 1.0,
+            "field_hits": {
+              "description": 1,
+              "quantity": 1,
+              "unit_price": 1,
+              "amount": 1
+            },
+            "compared": 1
+          },
+          "file": "evaltest_invoice_a.pdf",
+          "format": "pdf",
+          "kind": "labeled"
+        },
+        {
+          "fields": {
+            "invoice_number": {
+              "expected": "EV-2026034/26",
+              "predicted": "EV-2026034/26",
+              "correct": true
+            },
+            "invoice_date": {
+              "expected": "05.04.2026",
+              "predicted": "05.04.2026",
+              "correct": true
+            },
+            "supplier_name": {
+              "expected": "Northwind Traders Ltd",
+              "predicted": "Northwind Traders Ltd",
+              "correct": true
+            },
+            "customer_name": {
+              "expected": "Riverside Medical Center",
+              "predicted": "Riverside Medical Center",
+              "correct": true
+            },
+            "currency": {
+              "expected": "BDT",
+              "predicted": "BDT",
+              "correct": true
+            },
+            "subtotal": {
+              "expected": 8163.0,
+              "predicted": 8163,
+              "correct": true
+            },
+            "tax": {
+              "expected": 1224.45,
+              "predicted": 1224.45,
+              "correct": true
+            },
+            "tax_rate": {
+              "expected": 15.0,
+              "predicted": 15,
+              "correct": true
+            },
+            "total": {
+              "expected": 9387.45,
+              "predicted": 9387.45,
+              "correct": true
+            }
+          },
+          "fields_correct": 9,
+          "fields_scored": 9,
+          "all_fields_correct": true,
+          "line_items": {
+            "expected": 8,
+            "predicted": 8,
+            "count_correct": true,
+            "correct_items": 8,
+            "item_accuracy": 1.0,
+            "field_hits": {
+              "description": 8,
+              "quantity": 8,
+              "unit_price": 8,
+              "amount": 8
+            },
+            "compared": 8
+          },
+          "file": "evaltest_invoice_b.xlsx",
+          "format": "xlsx",
+          "kind": "labeled"
+        }
+      ]
+    }
+  ],
+  "rag": {
+    "questions": 3,
+    "errors": 0,
+    "answered_by_fallback": 0,
+    "retried": 0,
+    "judge_model": "gemini-3-flash-preview",
+    "answer_model": "gemini-3.5-flash-lite",
+    "context_precision": {
+      "questions": 2,
+      "context_precision": 1.0,
+      "precision_at_k": 1.0,
+      "no_relevant_passage": 0
+    },
+    "context_recall": {
+      "questions": 1,
+      "context_recall": 1.0,
+      "complete": 1,
+      "facts": 1,
+      "facts_found": 1
+    },
+    "faithfulness": {
+      "answers": 1,
+      "faithfulness": 1.0,
+      "fully_faithful": 1,
+      "claims": 3,
+      "unsupported_claims": 0,
+      "not_scored_no_claims": 2
+    },
+    "correctness": {
+      "questions": 2,
+      "accuracy": 1.0,
+      "mean_score": 1.0,
+      "by_type": {
+        "supplier": 1.0,
+        "total": 1.0
+      }
+    },
+    "scored": {
+      "context_precision": 2,
+      "context_recall": 1,
+      "correctness": 2
+    },
+    "by_type": {
+      "total": {
+        "questions": 1,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "correctness": 1.0
+      },
+      "supplier": {
+        "questions": 1,
+        "context_precision": 1.0,
+        "context_recall": null,
+        "faithfulness": null,
+        "correctness": 1.0
+      },
+      "open": {
+        "questions": 1,
+        "context_precision": null,
+        "context_recall": null,
+        "faithfulness": null,
+        "correctness": null
+      }
+    },
+    "answer_seconds": {
+      "count": 3,
+      "mean": 4.58,
+      "median": 4.41,
+      "p95": 5.42,
+      "min": 4.36,
+      "max": 4.97
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "type": "total",
+        "question": "What is the total amount of invoice EV-2026022?",
+        "answer": "The total amount of invoice EV-2026022 is 2196.5 BDT [1][2].",
+        "error": null,
+        "answer_source": "generated",
+        "model": "gemini-3.5-flash-lite",
+        "attempts": 1,
+        "seconds": 4.36,
+        "expected": [
+          {
+            "type": "number",
+            "value": 2196.5
+          }
+        ],
+        "retrieved_files": [
+          "evaltest_invoice_a.pdf",
+          "evaltest_invoice_a.pdf",
+          "evaltest_invoice_a.pdf"
+        ],
+        "relevant_files": [
+          "evaltest_invoice_a.pdf"
+        ],
+        "context_precision": {
+          "average_precision": 1.0,
+          "precision_at_k": 1.0,
+          "k": 3,
+          "relevant_retrieved": 3,
+          "relevance": [
+            1,
+            1,
+            1
+          ]
+        },
+        "context_recall": {
+          "context_recall": 1.0,
+          "facts": 1,
+          "found": 1,
+          "detail": [
+            {
+              "fact": {
+                "type": "number",
+                "value": 2196.5
+              },
+              "found": true,
+              "rank": 1
+            }
+          ]
+        },
+        "correctness": {
+          "correct": true,
+          "score": 1.0,
+          "kind": "facts",
+          "facts": 1,
+          "found": 1,
+          "detail": [
+            {
+              "fact": {
+                "type": "number",
+                "value": 2196.5
+              },
+              "found": true
+            }
+          ]
+        },
+        "faithfulness": {
+          "faithfulness": 1.0,
+          "claims": [
+            {
+              "claim": "The invoice number is EV-2026022.",
+              "supported": true,
+              "quote": "Invoice EV-2026022",
+              "reason": "The invoice number is explicitly stated in the context."
+            },
+            {
+              "claim": "The total amount of the invoice is 2196.5.",
+              "supported": true,
+              "quote": "Total: 2196.5",
+              "reason": "The total amount is explicitly stated in the context."
+            },
+            {
+              "claim": "The currency of the invoice is BDT.",
+              "supported": true,
+              "quote": "Currency: BDT",
+              "reason": "The currency is explicitly stated in the context."
+            }
+          ],
+          "supported": 3,
+          "total": 3
+        }
+      },
+      {
+        "id": "q02",
+        "type": "supplier",
+        "question": "Who issued invoice EV-2026034/26?",
+        "answer": "Invoice EV-2026034/26 was issued by Northwind Traders Ltd [1][2][3].",
+        "error": null,
+        "answer_source": "generated",
+        "model": "gemini-3.5-flash-lite",
+        "attempts": 1,
+        "seconds": 4.97,
+        "expected": [
+          {
+            "type": "text",
+            "value": "Northwind Traders Ltd"
+          }
+        ],
+        "retrieved_files": [
+          "evaltest_invoice_b.xlsx",
+          "evaltest_invoice_b.xlsx",
+          "evaltest_invoice_b.xlsx"
+        ],
+        "relevant_files": [
+          "evaltest_invoice_b.xlsx"
+        ],
+        "context_precision": {
+          "average_precision": 1.0,
+          "precision_at_k": 1.0,
+          "k": 3,
+          "relevant_retrieved": 3,
+          "relevance": [
+            1,
+            1,
+            1
+          ]
+        },
+        "context_recall": null,
+        "correctness": {
+          "correct": true,
+          "score": 1.0,
+          "kind": "facts",
+          "facts": 1,
+          "found": 1,
+          "detail": [
+            {
+              "fact": {
+                "type": "text",
+                "value": "Northwind Traders Ltd"
+              },
+              "found": true
+            }
+          ]
+        },
+        "faithfulness": {
+          "faithfulness": null,
+          "error": "RateLimitError: Error code: 429",
+          "claims": [],
+          "supported": 0,
+          "total": 0
+        }
+      },
+      {
+        "id": "q03",
+        "type": "open",
+        "question": "Which invoices are in the system?",
+        "answer": "The system contains the following invoices:\n- Invoice `EV-2026034/26` from Northwind Traders Ltd to Riverside Medical Center (status: passed) [1][2].\n- Invoice `01234` from Adeline Palmerston to Richard Sanchez (status: failed) [3].\n- Invoice `EV-2026001` from Bluepeak Software Inc to Brightway School (status: passed) [4].\n- Invoice `EV-2026022` from Atlas Logistics GmbH to Kestrel Engineering (status: passed) [5].",
+        "error": null,
+        "answer_source": "generated",
+        "model": "gemini-3.5-flash-lite",
+        "attempts": 1,
+        "seconds": 4.41,
+        "expected": null,
+        "retrieved_files": [
+          "evaltest_invoice_b.xlsx",
+          "evaltest_invoice_b.xlsx",
+          "invoice.png",
+          "evaltest_invoice_c.png",
+          "evaltest_invoice_a.pdf",
+          "evaltest_invoice_b.xlsx",
+          "invoice.png",
+          "evaltest_invoice_c.png"
+        ],
+        "relevant_files": [],
+        "context_precision": null,
+        "context_recall": null,
+        "correctness": null,
+        "faithfulness": {
+          "faithfulness": null,
+          "error": "RateLimitError: Error code: 429",
+          "claims": [],
+          "supported": 0,
+          "total": 0
+        }
+      }
+    ]
+  }
+}

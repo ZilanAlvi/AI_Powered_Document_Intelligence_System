@@ -1,0 +1,56 @@
+# Python 3.11 recommended.
+# Install: pip install -r requirements.txt
+
+# ---------- Core ----------
+pydantic>=2.7,<3.0
+python-dotenv>=1.0.0
+numpy>=1.26
+openai>=1.30.0                # OpenAI-compatible client for Gemini and the Groq fallback
+google-genai>=1.0             # Gemini embeddings for semantic search
+
+# ---------- REST API ----------
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9       # file uploads
+httpx>=0.27                   # query.py talks to the API
+
+# ---------- Database (PostgreSQL + pgvector) ----------
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
+
+# ---------- PDF ----------
+PyMuPDF>=1.24.0
+pypdf>=4.2.0
+pdfplumber>=0.11.0
+
+# ---------- Images ----------
+Pillow>=10.0.0
+tifffile>=2024.5.0
+
+# ---------- OCR ----------
+# OpenCV (cv2) is installed by paddleocr / easyocr; do not add another opencv package.
+paddleocr>=3.0.0,<4.0.0       # main OCR engine
+paddlepaddle>=3.0.0,<4.0.0
+easyocr>=1.7.2                # Bangla OCR (OCR_BANGLA_ENGINE=indra_easyocr); installs PyTorch
+indra-ocr>=1.2.0              # fallback OCR and Bangla line finder; weights: modified OpenRAIL-M license
+
+# ---------- Spreadsheets ----------
+pandas>=2.2.0
+openpyxl>=3.1.0               # .xlsx
+xlrd>=2.0.1                   # .xls
+
+# ---------- HTML and Office documents ----------
+beautifulsoup4>=4.12.0
+python-docx>=1.1.0
+python-pptx>=0.6.23
+unstructured>=0.14.0
+
+# ---------- Logging ----------
+logfire>=0.50.0
+
+# ---------- Tests ----------
+pytest>=8.0
+
+# ---------- Optional (not installed by default) ----------
+# flashrank                   # re-ranks search results when installed; skipped otherwise
+# cactus-compute              # only for OCR_ENGINE=mirage

@@ -1,0 +1,97 @@
+%% System architecture: AI-Powered Document Intelligence System
+flowchart TB
+    %% ---------------- users ----------------
+    subgraph CLIENTS["① Users and clients"]
+        direction LR
+        UI["<b>Main web UI</b> · :3000<br/>React · Vite · TanStack Query · Tailwind<br/><i>upload · live progress · review · correct / confirm<br/>search · chat · reprocess · delete</i>"]
+        CLI["<b>CLI</b> · query.py<br/><i>chat · \error · \correction · \search</i>"]
+        EVUI["<b>Evaluation UI</b> · :3001<br/><i>new evaluation · live progress · results</i>"]
+    end
+
+    %% ---------------- API ----------------
+    subgraph API["② Backend API · FastAPI · :8000"]
+        direction LR
+        MW["<b>Middleware</b><br/>security headers · per-client rate limits · CORS"]
+        ROUTES["<b>REST endpoints</b><br/>/documents: upload · status · result · text · file · reprocess · delete<br/>/invoices: list · get · PATCH correct / confirm · history<br/>/search · /ask (chat) · /jobs · /conversations · /health"]
+        CHECK["<b>Upload checks</b><br/>type · real content (magic bytes)<br/>size · pages · pixels · SHA-256 duplicate"]
+        CHAT["<b>Chat (RAG) service</b><br/>memory + summary · question rewriting<br/>named-document targeting · answer cache<br/>hybrid search (RRF) · cited answers"]
+        MW --> ROUTES
+        ROUTES --> CHECK
+        ROUTES --> CHAT
+    end
+
+    %% ---------------- workers ----------------
+    subgraph WORKERS["③ Background workers · WORKER_PROCESSES = N"]
+        direction LR
+        SUP["<b>Supervisor</b><br/>restarts crashed workers<br/>workers stop if it dies"]
+        W["<b>Worker process × N</b><br/>own OCR engine each<br/>claims jobs: FOR UPDATE SKIP LOCKED<br/>heartbeat · retry with backoff · stale recovery"]
+        P1["1 · Ingestion<br/>PDF text layer · OCR per scanned page<br/>Excel / CSV (pandas) · TXT / HTML / DOCX"]
+        P2["2 · AI extraction<br/>JSON + evidence · grounding check<br/>no invented values"]
+        P3["3 · Validation (code)<br/>sums · totals · dates · currency · duplicates<br/>→ PASSED / NEEDS REVIEW / FAILED"]
+        P4["4 · Storage<br/>one transaction"]
+        P5["5 · Indexing<br/>chunks + embeddings"]
+        SUP --> W --> P1 --> P2 --> P3 --> P4 --> P5
+    end
+
+    %% ---------------- OCR ----------------
+    subgraph OCR["④ OCR engine (per page)"]
+        direction LR
+        PRE["Adaptive preprocessing<br/>upscale · denoise · contrast · deskew<br/><i>only when the page needs it</i>"]
+        ROUTE{"Bangla<br/>≥ 30 %?"}
+        PADDLE["<b>PaddleOCR PP-OCRv5</b><br/>main engine"]
+        INDRA["<b>Indra OCR</b><br/>fallback: crash / no text"]
+        HYB["<b>Indra + EasyOCR hybrid</b><br/>Bangla pages<br/>letters from Indra · digits from EasyOCR"]
+        PRE --> ROUTE
+        ROUTE -- "no" --> PADDLE
+        ROUTE -- "yes" --> HYB
+        PADDLE -. "fails / empty" .-> INDRA
+    end
+
+    %% ---------------- AI ----------------
+    subgraph AI["⑤ AI services · LLM gateway (app/services/llm.py)"]
+        direction LR
+        GEM["<b>Google Gemini</b><br/>gemini-3.5-flash-lite<br/>extraction · answers · rewriting"]
+        GROQ["<b>Groq</b> · openai/gpt-oss-20b<br/>fallback when Gemini fails<br/>(60 s cooldown on Gemini)"]
+        EMB["<b>Gemini embeddings</b><br/>gemini-embedding-2 · 768 dims"]
+        GEM -. "rate limit / outage" .-> GROQ
+    end
+
+    %% ---------------- data ----------------
+    subgraph DATA["⑥ Data"]
+        direction LR
+        PG[("<b>PostgreSQL</b> (Render)<br/>+ pgvector (HNSW) + full-text (GIN)<br/>documents · pages · invoices · line_items<br/>validation_issues · corrections<br/>processing_jobs (queue) · processing_events<br/>document_chunks · conversations · answer_cache")]
+        FS[("<b>File storage</b><br/>uploads/&lt;uuid&gt;/file")]
+    end
+
+    %% ---------------- evaluation ----------------
+    subgraph EVAL["⑦ Evaluation backend · :8100"]
+        direction LR
+        EVS["<b>app.evaluation.server</b><br/>check inputs · start / cancel<br/>live progress · saved runs"]
+        EVRUN["<b>run_evaluation()</b><br/>private API :8765 + own workers<br/>evaltest_* documents, deleted after"]
+        METRICS["<b>Metrics</b><br/>precision · recall · F1 · hallucinations<br/>context precision / recall<br/>correctness · faithfulness"]
+        JUDGE["<b>LLM judge</b><br/>gemini-3-flash-preview<br/>→ gemini-3.5-flash → Groq"]
+        REPORTS[("reports/runs/&lt;id&gt;/")]
+        EVS --> EVRUN --> METRICS --> REPORTS
+        METRICS --> JUDGE
+    end
+
+    %% ---------------- connections between layers ----------------
+    UI -- "HTTP · /api proxy" --> MW
+    CLI -- "HTTP" --> MW
+    EVUI -- "HTTP · /api proxy" --> EVS
+
+    CHECK -- "save file" --> FS
+    API <-- "documents · jobs · results · corrections · search" --> PG
+    CHAT -- "answers · rewriting" --> GEM
+    CHAT -- "query embedding" --> EMB
+
+    W <-- "claim jobs · write results" --> PG
+    W -- "read file" --> FS
+    P1 --> PRE
+    P2 --> GEM
+    P5 --> EMB
+
+    EVRUN -- "same system, isolated copy" --> WORKERS
+
+    classDef layer fill:#f8fafc,stroke:#94a3b8,color:#0f172a;
+    class CLIENTS,API,WORKERS,OCR,AI,DATA,EVAL layer;

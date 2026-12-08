@@ -1,0 +1,19 @@
+Atlas Logistics GmbH,,,
+"155 Hill Street, London",,,
+,,,
+INVOICE,,,
+Invoice Number,EV-2026039-A,,
+Invoice Date,"September 12, 2026",,
+Bill To,Kestrel Engineering,,
+Currency,USD,,
+,,,
+Description,Quantity,Unit Price,Amount
+Cloud hosting - standard plan,5,174.5,872.5
+Translation services,4,211.0,844.0
+Website maintenance (monthly),12,167.0,2004.0
+A4 copy paper (box),1,32.5,32.5
+Delivery charge,10,22.5,225.0
+,,,
+,,Subtotal,3978.0
+,,Tax (20%),795.6
+,,Total,4773.6

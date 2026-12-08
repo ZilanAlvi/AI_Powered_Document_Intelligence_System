@@ -1,0 +1,835 @@
+{
+  "seed": 7,
+  "questions": [
+    {
+      "id": "q01",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026021/26?",
+      "relevant_files": [
+        "evaltest_inv021_scan.tiff"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 236.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 236.5
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026010?",
+      "relevant_files": [
+        "evaltest_inv010_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 15696.93
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 15696.93
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026026-A?",
+      "relevant_files": [
+        "evaltest_inv026_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 6042.23
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 6042.23
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026004?",
+      "relevant_files": [
+        "evaltest_inv004_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 5592.83
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 5592.83
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026005/26?",
+      "relevant_files": [
+        "evaltest_inv005_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 5935.65
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 5935.65
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026035-A?",
+      "relevant_files": [
+        "evaltest_inv035_spreadsheet.xlsx"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 22469.4
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 22469.4
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026007/26?",
+      "relevant_files": [
+        "evaltest_inv007_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 18559.2
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 18559.2
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026024/26?",
+      "relevant_files": [
+        "evaltest_inv024_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 1592.25
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 1592.25
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026037/26?",
+      "relevant_files": [
+        "evaltest_inv037_spreadsheet.xlsx"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 2008.2
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 2008.2
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "total",
+      "question": "What is the total amount of invoice EV-2026030-A?",
+      "relevant_files": [
+        "evaltest_inv030_scanned.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 652.8
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 652.8
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026033?",
+      "relevant_files": [
+        "evaltest_inv033_spreadsheet.xlsx"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Lumen Marketing Group"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Lumen Marketing Group"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026014-A?",
+      "relevant_files": [
+        "evaltest_inv014_scan.jpg"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Bluepeak Software Inc"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Bluepeak Software Inc"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026003?",
+      "relevant_files": [
+        "evaltest_inv003_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Atlas Logistics GmbH"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Atlas Logistics GmbH"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026006-A?",
+      "relevant_files": [
+        "evaltest_inv006_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Atlas Logistics GmbH"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Atlas Logistics GmbH"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026028/26?",
+      "relevant_files": [
+        "evaltest_inv028_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Dhaka Tech Solutions Ltd"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Dhaka Tech Solutions Ltd"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "supplier",
+      "question": "Who issued invoice EV-2026027?",
+      "relevant_files": [
+        "evaltest_inv027_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Pioneer Cloud Hosting"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Pioneer Cloud Hosting"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "customer",
+      "question": "Who is invoice EV-2026005/26 billed to?",
+      "relevant_files": [
+        "evaltest_inv005_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Globex Retail Ltd"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Globex Retail Ltd"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "customer",
+      "question": "Who is invoice EV-2026016-A billed to?",
+      "relevant_files": [
+        "evaltest_inv016_scan.jpg"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Globex Retail Ltd"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Globex Retail Ltd"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "customer",
+      "question": "Who is invoice EV-2026006-A billed to?",
+      "relevant_files": [
+        "evaltest_inv006_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Vertex Manufacturing"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Vertex Manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "customer",
+      "question": "Who is invoice EV-2026036 billed to?",
+      "relevant_files": [
+        "evaltest_inv036_spreadsheet.xlsx"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Evergreen Foods Co"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Evergreen Foods Co"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "customer",
+      "question": "Who is invoice EV-2026028/26 billed to?",
+      "relevant_files": [
+        "evaltest_inv028_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "text",
+          "value": "Kestrel Engineering"
+        }
+      ],
+      "expected": [
+        {
+          "type": "text",
+          "value": "Kestrel Engineering"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "line_item",
+      "question": "What is the line amount for \"USB-C docking station\" on invoice EV-2026004?",
+      "relevant_files": [
+        "evaltest_inv004_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 810.0
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 810.0
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "line_item",
+      "question": "What is the line amount for \"Office chair\" on invoice EV-2026037/26?",
+      "relevant_files": [
+        "evaltest_inv037_spreadsheet.xlsx"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 241.0
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 241.0
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "line_item",
+      "question": "What is the line amount for \"Office chair\" on invoice EV-2026008/26?",
+      "relevant_files": [
+        "evaltest_inv008_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 1164.0
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 1164.0
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "line_item",
+      "question": "What is the line amount for \"Website maintenance (monthly)\" on invoice EV-2026015/26?",
+      "relevant_files": [
+        "evaltest_inv015_scan.jpg"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 2854.0
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 2854.0
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "type": "line_item",
+      "question": "What is the line amount for \"A4 copy paper (box)\" on invoice EV-2026038-A?",
+      "relevant_files": [
+        "evaltest_inv038_spreadsheet.csv"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 22.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 22.5
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "type": "tax",
+      "question": "How much tax is charged on invoice EV-2026040?",
+      "relevant_files": [
+        "evaltest_inv040_spreadsheet.csv"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 166.13
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 166.13
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "tax",
+      "question": "How much tax is charged on invoice EV-2026010?",
+      "relevant_files": [
+        "evaltest_inv010_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 2047.43
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 2047.43
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "type": "tax",
+      "question": "How much tax is charged on invoice EV-2026022?",
+      "relevant_files": [
+        "evaltest_inv022_text_layer.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 286.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 286.5
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "type": "tax",
+      "question": "How much tax is charged on invoice EV-2026031-A?",
+      "relevant_files": [
+        "evaltest_inv031_scanned.pdf"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 149.18
+        }
+      ],
+      "expected": [
+        {
+          "type": "number",
+          "value": 149.18
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "type": "why_failed",
+      "question": "Why did invoice EV-2026017/26 fail validation?",
+      "relevant_files": [
+        "evaltest_inv017_heavy_scan.jpg"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 237.5
+        },
+        {
+          "type": "number",
+          "value": 287.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "status",
+          "value": "FAILED"
+        },
+        {
+          "type": "number",
+          "value": 237.5
+        },
+        {
+          "type": "number",
+          "value": 287.5
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "type": "why_failed",
+      "question": "Why did invoice EV-2026038-A fail validation?",
+      "relevant_files": [
+        "evaltest_inv038_spreadsheet.csv"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 6927.5
+        },
+        {
+          "type": "number",
+          "value": 6977.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "status",
+          "value": "FAILED"
+        },
+        {
+          "type": "number",
+          "value": 6927.5
+        },
+        {
+          "type": "number",
+          "value": 6977.5
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "type": "why_failed",
+      "question": "Why did invoice EV-2026003 fail validation?",
+      "relevant_files": [
+        "evaltest_inv003_clean.png"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 2432.5
+        },
+        {
+          "type": "number",
+          "value": 2482.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "status",
+          "value": "FAILED"
+        },
+        {
+          "type": "number",
+          "value": 2432.5
+        },
+        {
+          "type": "number",
+          "value": 2482.5
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "type": "why_failed",
+      "question": "Why did invoice EV-2026040 fail validation?",
+      "relevant_files": [
+        "evaltest_inv040_spreadsheet.csv"
+      ],
+      "context_facts": [
+        {
+          "type": "number",
+          "value": 3322.5
+        },
+        {
+          "type": "number",
+          "value": 3572.5
+        }
+      ],
+      "expected": [
+        {
+          "type": "status",
+          "value": "FAILED"
+        },
+        {
+          "type": "number",
+          "value": 3322.5
+        },
+        {
+          "type": "number",
+          "value": 3572.5
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "type": "missing_tax",
+      "question": "What is the tax amount on invoice EV-2026019?",
+      "relevant_files": [
+        "evaltest_inv019_heavy_scan.jpg"
+      ],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": [
+            421.12,
+            589.58,
+            842.25,
+            1263.38,
+            1684.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "type": "missing_tax",
+      "question": "What is the tax amount on invoice EV-2026006-A?",
+      "relevant_files": [
+        "evaltest_inv006_clean.png"
+      ],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": [
+            137.32,
+            192.26,
+            274.65,
+            411.98,
+            549.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "type": "missing_tax",
+      "question": "What is the tax amount on invoice EV-2026020?",
+      "relevant_files": [
+        "evaltest_inv020_scan.tiff"
+      ],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": [
+            750.28,
+            1050.38,
+            1500.55,
+            2250.82,
+            3001.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "type": "unknown",
+      "question": "What is the total amount of invoice EV-2026999?",
+      "relevant_files": [],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": []
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "type": "unknown",
+      "question": "What is the total amount of invoice INV-55501?",
+      "relevant_files": [],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": []
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "type": "unknown",
+      "question": "What is the total amount of invoice EV-1999001?",
+      "relevant_files": [],
+      "context_facts": [],
+      "expected": [
+        {
+          "type": "not_found",
+          "forbidden": []
+        }
+      ]
+    }
+  ]
+}

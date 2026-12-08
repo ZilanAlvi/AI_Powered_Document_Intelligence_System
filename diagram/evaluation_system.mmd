@@ -1,0 +1,44 @@
+%% Evaluation system (Task 7)
+flowchart TD
+    subgraph IN["Inputs (Evaluation UI · New evaluation)"]
+        direction LR
+        F["Files to evaluate<br/>(required)"]
+        G["Golden dataset<br/>labels.json (optional)"]
+        QS["Questions<br/>questions.json (optional)"]
+        B["or: built-in sample<br/>49 files · labels · 40 questions<br/>(generated, fixed seed)"]
+    end
+
+    IN --> CHK["Check inputs<br/>valid JSON · known fields · file names match<br/>→ which metrics this run can measure"]
+    CHK --> PRE{"Preflight<br/>no other worker active?"}
+    PRE -- "no" --> STOP["Refuse to start<br/>(reason shown in UI)"]
+    PRE -- "yes" --> RUN
+
+    subgraph RUN["Isolated run on the REAL system"]
+        direction TB
+        API["Private API :8765<br/>(no rate limits)"]
+        WK["N worker processes<br/>(WORKER_PROCESSES=1 each)"]
+        UP["Upload as evaltest_* (in batches)"]
+        PROC["OCR → extraction → validation<br/>→ storage → indexing"]
+        ASK["Questions via POST /ask"]
+        UP --> API --> PROC
+        WK --> PROC
+        PROC --> ASK
+    end
+
+    RUN -- "live progress<br/>(phase · counts · %)" --> LIVE["Progress page<br/>uploaded · queued · processing<br/>completed · failed · chat answered / judged"]
+
+    RUN --> SCORE
+
+    subgraph SCORE["Scoring"]
+        direction TB
+        M1["Processing (always)<br/>success / failure rate · expected outcome<br/>time per stage (median, p95) · throughput"]
+        M2["Extraction (golden dataset)<br/>accuracy · precision · recall · F1<br/>hallucination rate · line items · status accuracy"]
+        M3["Chat (questions)<br/>context precision · context recall<br/>answer correctness · refusal accuracy"]
+        M4["Faithfulness (questions)<br/>LLM judge: claim by claim<br/>quotes verified by code"]
+        J["Judge models<br/>gemini-3-flash-preview → gemini-3.5-flash<br/>→ Groq gpt-oss-120b"]
+        M4 --> J
+    end
+
+    SCORE --> CLEAN["Delete evaltest_* documents,<br/>files and processes (whole tree)"]
+    CLEAN --> SAVE[("reports/runs/&lt;id&gt;/<br/>results.json · evaluation_report.md · documents.csv")]
+    SAVE --> VIEW["Results tabs<br/>Overview (vs previous run) · Extraction · Documents<br/>Chat (RAG) · Performance"]

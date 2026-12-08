@@ -1,0 +1,694 @@
+{
+  "rows": [
+    {
+      "file": "evaltest_inv001_clean.png",
+      "group": "clean image",
+      "facts": 23,
+      "paddle": {
+        "seconds": 1.3395294999991165,
+        "confidence": 0.9934508196721311,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.3191824000004999,
+        "confidence": 0.992426923076923,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv002_clean.png",
+      "group": "clean image",
+      "facts": 19,
+      "paddle": {
+        "seconds": 1.3514233000005333,
+        "confidence": 0.9941681818181818,
+        "found": 19,
+        "facts": 19,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15700229999856674,
+        "confidence": 0.99285,
+        "found": 19,
+        "facts": 19,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv003_clean.png",
+      "group": "clean image",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.2627169999996113,
+        "confidence": 0.9913486486486487,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.1445887000008952,
+        "confidence": 0.9863081081081081,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv004_clean.png",
+      "group": "clean image",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.143105299999661,
+        "confidence": 0.9943500000000001,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.16795139999885578,
+        "confidence": 0.9936828571428571,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv005_clean.png",
+      "group": "clean image",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.1425820999993448,
+        "confidence": 0.993245,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.14794179999989865,
+        "confidence": 0.9926371428571429,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv006_clean.png",
+      "group": "clean image",
+      "facts": 10,
+      "paddle": {
+        "seconds": 0.9926266000002215,
+        "confidence": 0.9936666666666667,
+        "found": 10,
+        "facts": 10,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15395020000141812,
+        "confidence": 0.9881827586206897,
+        "found": 10,
+        "facts": 10,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv007_clean.png",
+      "group": "clean image",
+      "facts": 21,
+      "paddle": {
+        "seconds": 1.3665569000004325,
+        "confidence": 0.99288,
+        "found": 21,
+        "facts": 21,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.16177419999985432,
+        "confidence": 0.9853117647058823,
+        "found": 21,
+        "facts": 21,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv008_clean.png",
+      "group": "clean image",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.3344694999996136,
+        "confidence": 0.9985216216216216,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15865299999859417,
+        "confidence": 0.9827972222222222,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv009_clean.png",
+      "group": "clean image",
+      "facts": 17,
+      "paddle": {
+        "seconds": 1.2656786999996257,
+        "confidence": 0.9848536585365854,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.17475019999983488,
+        "confidence": 0.9906790697674419,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv010_clean.png",
+      "group": "clean image",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.2904586000004201,
+        "confidence": 0.9746236842105264,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15132050000102026,
+        "confidence": 0.9966783783783784,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv011_scan.jpg",
+      "group": "light scan",
+      "facts": 17,
+      "paddle": {
+        "seconds": 1.2811815000004572,
+        "confidence": 0.9882731707317073,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.16724749999957567,
+        "confidence": 0.9911275,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv012_scan.jpg",
+      "group": "light scan",
+      "facts": 9,
+      "paddle": {
+        "seconds": 0.9464430999996694,
+        "confidence": 0.9921565217391305,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.1439248000006046,
+        "confidence": 0.9894304347826087,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv013_scan.jpg",
+      "group": "light scan",
+      "facts": 21,
+      "paddle": {
+        "seconds": 1.3770899999999529,
+        "confidence": 0.9925145833333333,
+        "found": 21,
+        "facts": 21,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.1646138999985851,
+        "confidence": 0.9946795918367347,
+        "found": 21,
+        "facts": 21,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv014_scan.jpg",
+      "group": "light scan",
+      "facts": 23,
+      "paddle": {
+        "seconds": 1.387372499999401,
+        "confidence": 0.9880509433962265,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.17191210000055435,
+        "confidence": 0.9908537037037037,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv015_scan.jpg",
+      "group": "light scan",
+      "facts": 23,
+      "paddle": {
+        "seconds": 1.4287256999996316,
+        "confidence": 0.9927094339622642,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.1768041000013909,
+        "confidence": 0.98465,
+        "found": 23,
+        "facts": 23,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv016_scan.jpg",
+      "group": "light scan",
+      "facts": 11,
+      "paddle": {
+        "seconds": 0.9902320000001055,
+        "confidence": 0.9929034482758621,
+        "found": 11,
+        "facts": 11,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15582390000054147,
+        "confidence": 0.9240060606060606,
+        "found": 11,
+        "facts": 11,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv017_heavy_scan.jpg",
+      "group": "heavy scan",
+      "facts": 9,
+      "paddle": {
+        "seconds": 1.010231099999146,
+        "confidence": 0.986464,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.14688569999998435,
+        "confidence": 0.9896708333333333,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv018_heavy_scan.jpg",
+      "group": "heavy scan",
+      "facts": 19,
+      "paddle": {
+        "seconds": 1.2828637000002345,
+        "confidence": 0.9956738095238096,
+        "found": 19,
+        "facts": 19,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15704160000132106,
+        "confidence": 0.9907818181818182,
+        "found": 19,
+        "facts": 19,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv019_heavy_scan.jpg",
+      "group": "heavy scan",
+      "facts": 8,
+      "paddle": {
+        "seconds": 0.9539648999998462,
+        "confidence": 0.9770695652173913,
+        "found": 8,
+        "facts": 8,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.13883549999991374,
+        "confidence": 0.9423178571428571,
+        "found": 8,
+        "facts": 8,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv020_scan.tiff",
+      "group": "light scan",
+      "facts": 20,
+      "paddle": {
+        "seconds": 1.7490484999998444,
+        "confidence": 0.9929,
+        "found": 20,
+        "facts": 20,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.16062090000013995,
+        "confidence": 0.9932888888888889,
+        "found": 20,
+        "facts": 20,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv021_scan.tiff",
+      "group": "light scan",
+      "facts": 9,
+      "paddle": {
+        "seconds": 1.3635623999998643,
+        "confidence": 0.983284,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.15021270000033837,
+        "confidence": 0.987196,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv029_scanned.pdf",
+      "group": "scanned PDF",
+      "facts": 13,
+      "paddle": {
+        "seconds": 1.1885961999996653,
+        "confidence": 0.9921484848484848,
+        "found": 13,
+        "facts": 13,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.22339980000106152,
+        "confidence": 0.9945225806451613,
+        "found": 13,
+        "facts": 13,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv030_scanned.pdf",
+      "group": "scanned PDF",
+      "facts": 9,
+      "paddle": {
+        "seconds": 1.0437030999983108,
+        "confidence": 0.994,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.2229698000010103,
+        "confidence": 0.9575928571428571,
+        "found": 9,
+        "facts": 9,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_inv031_scanned.pdf",
+      "group": "scanned PDF",
+      "facts": 15,
+      "paddle": {
+        "seconds": 1.3166919000013877,
+        "confidence": 0.9935891891891891,
+        "found": 15,
+        "facts": 15,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.25213929999881657,
+        "confidence": 0.9932583333333334,
+        "found": 14,
+        "facts": 15,
+        "recall": 0.9333333333333333,
+        "missing": [
+          "line_description=Business cards (500 pcs)"
+        ]
+      }
+    },
+    {
+      "file": "evaltest_inv032_scanned.pdf",
+      "group": "scanned PDF",
+      "facts": 11,
+      "paddle": {
+        "seconds": 1.1381846000003861,
+        "confidence": 0.9947724137931034,
+        "found": 11,
+        "facts": 11,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.2281182999995508,
+        "confidence": 0.9951931034482758,
+        "found": 11,
+        "facts": 11,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_real_invoice.png",
+      "group": "real invoices",
+      "facts": 17,
+      "paddle": {
+        "seconds": 1.6206588999993983,
+        "confidence": 0.9974020408163266,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      },
+      "indra": {
+        "seconds": 0.2824384000014106,
+        "confidence": 0.9019948275862069,
+        "found": 17,
+        "facts": 17,
+        "recall": 1.0,
+        "missing": []
+      }
+    },
+    {
+      "file": "evaltest_real_slogan_invoice.jpg",
+      "group": "real invoices",
+      "facts": 15,
+      "paddle": {
+        "seconds": 2.013576200000898,
+        "confidence": 0.9844521126760564,
+        "found": 11,
+        "facts": 15,
+        "recall": 0.7333333333333333,
+        "missing": [
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin"
+        ]
+      },
+      "indra": {
+        "seconds": 0.4286546000003,
+        "confidence": 0.9693297297297297,
+        "found": 11,
+        "facts": 15,
+        "recall": 0.7333333333333333,
+        "missing": [
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin",
+          "line_description=Item Description Here Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tin"
+        ]
+      }
+    }
+  ],
+  "overall": {
+    "paddle": {
+      "recall": 0.9903381642512077,
+      "found": 410,
+      "facts": 414,
+      "median_seconds": 1.2828637000002345,
+      "mean_seconds": 1.2807879185183992,
+      "confidence": 0.9907211851361943
+    },
+    "indra": {
+      "recall": 0.9879227053140096,
+      "found": 409,
+      "facts": 414,
+      "median_seconds": 0.16177419999985432,
+      "mean_seconds": 0.1892132444446125,
+      "confidence": 0.9811647535274524
+    }
+  },
+  "by_group": {
+    "clean image": {
+      "paddle": {
+        "recall": 1.0,
+        "found": 165,
+        "facts": 165,
+        "median_seconds": 1.278068650000023,
+        "mean_seconds": 1.248914749999858,
+        "confidence": 0.9911108281174361
+      },
+      "indra": {
+        "recall": 1.0,
+        "found": 165,
+        "facts": 165,
+        "median_seconds": 0.15782764999858045,
+        "mean_seconds": 0.1737114699999438,
+        "confidence": 0.9901554224879645
+      }
+    },
+    "light scan": {
+      "paddle": {
+        "recall": 1.0,
+        "found": 133,
+        "facts": 133,
+        "median_seconds": 1.3703261999999086,
+        "mean_seconds": 1.3154569624998658,
+        "confidence": 0.9903490126798155
+      },
+      "indra": {
+        "recall": 1.0,
+        "found": 133,
+        "facts": 133,
+        "median_seconds": 0.16261739999936253,
+        "mean_seconds": 0.1613949875002163,
+        "confidence": 0.9819040224772496
+      }
+    },
+    "heavy scan": {
+      "paddle": {
+        "recall": 1.0,
+        "found": 36,
+        "facts": 36,
+        "median_seconds": 1.010231099999146,
+        "mean_seconds": 1.0823532333330756,
+        "confidence": 0.986402458247067
+      },
+      "indra": {
+        "recall": 1.0,
+        "found": 36,
+        "facts": 36,
+        "median_seconds": 0.14688569999998435,
+        "mean_seconds": 0.14758760000040638,
+        "confidence": 0.9742568362193362
+      }
+    },
+    "scanned PDF": {
+      "paddle": {
+        "recall": 1.0,
+        "found": 48,
+        "facts": 48,
+        "median_seconds": 1.1633904000000257,
+        "mean_seconds": 1.1717939499999375,
+        "confidence": 0.9936275219576943
+      },
+      "indra": {
+        "recall": 0.9791666666666666,
+        "found": 47,
+        "facts": 48,
+        "median_seconds": 0.22575905000030616,
+        "mean_seconds": 0.2316568000001098,
+        "confidence": 0.985141718642407
+      }
+    },
+    "real invoices": {
+      "paddle": {
+        "recall": 0.875,
+        "found": 28,
+        "facts": 32,
+        "median_seconds": 1.8171175500001482,
+        "mean_seconds": 1.8171175500001482,
+        "confidence": 0.9909270767461915
+      },
+      "indra": {
+        "recall": 0.875,
+        "found": 28,
+        "facts": 32,
+        "median_seconds": 0.3555465000008553,
+        "mean_seconds": 0.3555465000008553,
+        "confidence": 0.9356622786579682
+      }
+    }
+  },
+  "extraction": null
+}

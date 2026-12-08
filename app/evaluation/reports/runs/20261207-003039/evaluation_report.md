@@ -1,0 +1,130 @@
+# Evaluation report
+
+Run: 2026-12-07 00:30 · extraction model: `gemini-3.5-flash-lite` · dataset: 3 files (0 generated invoices, 0 real invoices, 0 broken / non-invoice files)
+
+## Summary
+
+| Metric | Result |
+|---|---|
+| Extraction accuracy (all scored fields) | **100.0%** (18/18) |
+| Documents with every field correct | 100.0% (2/2) |
+| Line items fully correct | 100.0% (9/9) |
+| Validation status correct | 100.0% |
+| Document success rate (accepted files) | **100.0%** (3/3) |
+| Failure rate (accepted files) | **0.0%** (0/3) |
+| Success rate on valid invoices | 100.0% |
+| Outcome as expected (incl. broken files) | 100.0% |
+| Processing time per document (median / p95) | 17.19s / 34.23s |
+| Throughput with 4 worker(s) | 5.57 documents/min |
+| Extraction precision / recall / F1 | 100.0% / 100.0% / 100.0% |
+| Extraction hallucination rate | – |
+| Chat: context precision / context recall | 100.0% / 100.0% |
+| Chat: faithfulness (judge `gemini-3-flash-preview`) | 100.0% |
+| Chat: answer correctness | 100.0% (3 questions) |
+
+## Extraction accuracy per field
+
+| Field | All documents | Generated invoices only |
+|---|---|---|
+| invoice_number | 100.0% (2/2) | – |
+| invoice_date | 100.0% (2/2) | – |
+| supplier_name | 100.0% (2/2) | – |
+| customer_name | 100.0% (2/2) | – |
+| currency | 100.0% (2/2) | – |
+| subtotal | 100.0% (2/2) | – |
+| tax | 100.0% (2/2) | – |
+| tax_rate | 100.0% (2/2) | – |
+| total | 100.0% (2/2) | – |
+
+## Extraction precision, recall and hallucinations
+
+Over the 2 documents that produced a result. Precision: extracted values that are correct. Recall: printed values that were extracted correctly. Hallucination: values returned for fields the document does not have.
+
+| Field | Precision | Recall | F1 | Hallucination rate |
+|---|---|---|---|---|
+| invoice_number | 100.0% | 100.0% | 100.0% | – |
+| invoice_date | 100.0% | 100.0% | 100.0% | – |
+| supplier_name | 100.0% | 100.0% | 100.0% | – |
+| customer_name | 100.0% | 100.0% | 100.0% | – |
+| currency | 100.0% | 100.0% | 100.0% | – |
+| subtotal | 100.0% | 100.0% | 100.0% | – |
+| tax | 100.0% | 100.0% | 100.0% | – |
+| tax_rate | 100.0% | 100.0% | 100.0% | – |
+| total | 100.0% | 100.0% | 100.0% | – |
+| **all fields** | **100.0%** | **100.0%** | **100.0%** | **–** |
+| line items | 100.0% | 100.0% | 100.0% | 0.0% invented |
+
+## Chat (RAG) evaluation
+
+3 labeled questions asked through `POST /ask` (answer model `gemini-3.5-flash-lite`, judge `gemini-3-flash-preview`), 0 request errors, 0 answered by the fallback model, 0 retried after a rate limit. Answer time median 4.41s, p95 5.42s.
+
+| Metric | Score | How |
+|---|---|---|
+| Context precision | 100.0% | retrieved passages from the right document, rank-weighted (code) |
+| Context recall | 100.0% | needed facts present in the retrieved passages (1/1) (code) |
+| Faithfulness | 100.0% | answer claims supported by the passages (0 unsupported of 3) (LLM judge) |
+| Answer correctness | 100.0% | expected value in the answer (code) |
+| Refusal accuracy | – | says "not found" instead of inventing (code) |
+
+| Question type | Questions | Context precision | Context recall | Faithfulness | Correct |
+|---|---|---|---|---|---|
+| total | 1 | 100.0% | 100.0% | 100.0% | 100.0% |
+| supplier | 1 | 100.0% | – | – | 100.0% |
+| open | 1 | – | – | – | – |
+
+### By file format
+
+| Format | Field accuracy | Processing time (median) |
+|---|---|---|
+| pdf | 100.0% (9/9) | 16.30s |
+| xlsx | 100.0% (9/9) | 17.19s |
+
+### Line items
+
+- Documents with the right number of line items: 100.0%
+- Items expected / extracted / fully correct: 9 / 9 / 9
+- Per column: description 100.0%, quantity 100.0%, unit_price 100.0%, amount 100.0%
+
+### Validation status (expected -> actual)
+
+- PASSED -> PASSED: 2
+
+## Processing time (successful documents, first round)
+
+| Stage | Median | p95 | Max |
+|---|---|---|---|
+| ingestion | 2.73s | 19.63s | 12.12s |
+| extraction | 2.49s | 2.54s | 2.52s |
+| validation | 0.51s | 0.57s | 0.55s |
+| storage | 1.55s | 1.56s | 1.56s |
+| indexing | 4.11s | 4.18s | 4.15s |
+| **whole pipeline (one document)** | 17.19s | 34.23s | 26.66s |
+| upload -> done (includes queue wait) | 21.40s | 34.37s | 28.61s |
+
+## Success and failure
+
+- Uploaded 3 files: 0 rejected at upload, 3 accepted.
+- Accepted: 3 processed, 0 failed, 0 unfinished; 0 needed a retry.
+
+| File | Expected | Outcome | Failed stage | Attempts | Error |
+|---|---|---|---|---|---|
+| evaltest_invoice_c.png | None | processed | – | 1 | – |
+
+## Bulk upload / throughput
+
+| Worker processes | Documents | Upload request | Processing span | Documents/min | Median latency | p95 latency | Failed | Field accuracy | Agreement with round 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 3 | 5.6s | 32.3s | 5.57 | 21.40s | 34.37s | 0 | 100.0% | – |
+
+## Documents with extraction errors (first round)
+
+| File | Format | Fields correct | Wrong fields | Line items correct |
+|---|---|---|---|---|
+
+## Method
+
+- The dataset is generated by `app/evaluation/dataset/generate.py` (fixed seed) with the printed values as labels; the two real invoices are labeled by hand. Fields the document itself leaves ambiguous are not scored.
+- Each round uploads all files in ONE request to the real API and runs N worker processes on the PostgreSQL job queue; nothing is mocked. Accuracy, status and timing come from the first round; later rounds measure throughput and how consistent the results are.
+- Field rules: see `app/evaluation/metrics.py` (text case/punctuation-insensitive, numbers within 0.01, any valid reading of a date, missing values must stay empty).
+- Retries were set to 5 s (instead of 30 s) for this run so that failing files do not dominate the wall time.
+- Per-document details: `results.json` and `documents.csv` next to this report.

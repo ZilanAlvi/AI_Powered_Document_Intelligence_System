@@ -1,0 +1,63 @@
+%% Document processing pipeline: from upload to searchable, validated data
+flowchart TD
+    U(["User uploads 1..n files<br/>POST /documents"]) --> C1{"Supported type?"}
+    C1 -- "no" --> REJ["Rejected (400)<br/>reason returned per file"]
+    C1 -- "yes" --> C2{"Content matches type?<br/>size · PDF pages · image pixels"}
+    C2 -- "no" --> REJ
+    C2 -- "yes" --> C3{"Exact same file<br/>already processed?<br/>(SHA-256)"}
+    C3 -- "yes" --> DUP["Recorded as duplicate<br/>points to the original result"]
+    C3 -- "no" --> Q["Save file to uploads/<br/>documents row (queued)<br/>processing_jobs row (queued)<br/>→ 202 Accepted + job id"]
+
+    Q --> CLAIM["A worker claims the job<br/>SELECT … FOR UPDATE SKIP LOCKED<br/>heartbeat every 30 s"]
+    CLAIM --> S1
+
+    subgraph S1["1 · Ingestion"]
+        direction TB
+        T{"File type"}
+        T -- "PDF" --> PDF{"Page has a<br/>text layer?<br/>(≥ 25 chars)"}
+        PDF -- "yes" --> TXT["Text + boxes from PyMuPDF<br/>(exact, no OCR)"]
+        PDF -- "no (scanned)" --> RENDER["Render page 200 dpi"]
+        T -- "PNG / JPG / TIFF / BMP / WEBP" --> IMG["Image frames"]
+        T -- "XLSX / XLS / CSV" --> SHEET["pandas: every sheet,<br/>encoding + delimiter detection"]
+        T -- "TXT / HTML / DOCX / PPTX" --> PLAIN["Text loaders"]
+        RENDER --> PRE["Adaptive preprocessing<br/>(only what the page needs)"]
+        IMG --> PRE
+        PRE --> PROBE{"Indra quick look:<br/>Bangla letters ≥ 30 %?"}
+        PROBE -- "yes" --> BN["Hybrid: Indra lines +<br/>EasyOCR (bn, en)<br/>merged per word"]
+        PROBE -- "no" --> PADDLE["PaddleOCR PP-OCRv5"]
+        PADDLE -. "crash / no text" .-> INDRA["Indra fallback"]
+        BN --> FIX["Fix Bangla digits<br/>(৩,800 → ৩,৪০০ · ৬ ৪০০ → ৬,৪০০)"]
+        PADDLE --> FIX
+        INDRA --> FIX
+        TXT & SHEET & PLAIN & FIX --> NORM["Normalizer<br/>one document structure:<br/>text · pages · tables · sheets"]
+    end
+
+    S1 --> E{"Usable content?"}
+    E -- "no (empty / blank)" --> FAIL_EX["Extraction failure"]
+    E -- "yes" --> S2
+
+    subgraph S2["2 · AI extraction"]
+        direction TB
+        LLM["LLM gateway<br/>Gemini → Groq fallback<br/>JSON mode · temperature 0"]
+        GROUND["Code checks the answer:<br/>value must appear in the text<br/>unreadable numbers → uncertain<br/>tax never calculated from rate<br/>weak supplier basis → uncertain"]
+        LLM --> GROUND
+    end
+
+    S2 --> S3["3 · Validation (deterministic)<br/>required fields · dates · qty × price = amount<br/>Σ lines = subtotal · subtotal + tax = total<br/>currency · duplicate invoice (supplier + number)<br/>→ PASSED / NEEDS REVIEW / FAILED + reasons"]
+    S3 --> S4["4 · Storage (one transaction)<br/>document_pages · invoices · line_items<br/>validation_issues · processing_events"]
+    S4 --> S5["5 · Indexing<br/>chunks: invoice summary · page text<br/>Gemini embeddings (768) → document_chunks"]
+    S5 --> DONE(["completed<br/>visible in UI · searchable · chat-ready"])
+
+    %% failures
+    CLAIM -. "file missing / unreadable" .-> FAIL_IN["Ingestion failure<br/>(not retried: same result every time)"]
+    S1 -. "corrupt file" .-> FAIL_IN
+    S2 -. "AI error / rate limit" .-> RETRY{"Attempts left?<br/>(default 3)"}
+    FAIL_EX --> RETRY
+    RETRY -- "yes" --> BACK["Back to queue<br/>delay 30 s × attempt"] --> CLAIM
+    RETRY -- "no" --> FAILED(["failed<br/>error stored · reprocess possible"])
+    FAIL_IN --> FAILED
+    CLAIM -. "worker dies, no heartbeat 180 s" .-> STALE["Stale-job recovery<br/>→ back to queue"] --> CLAIM
+
+    %% review loop
+    DONE --> REVIEW["Reviewer in UI<br/>PATCH /invoices/{id}<br/>correct values · confirm uncertain fields"]
+    REVIEW --> REVAL["Re-validate from corrected values<br/>record in corrections<br/>rebuild search chunks"] --> DONE

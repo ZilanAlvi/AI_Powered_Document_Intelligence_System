@@ -1,0 +1,22 @@
+Northwind Traders Ltd,,,
+"197 King Street, Berlin",,,
+,,,
+INVOICE,,,
+Invoice Number,EV-2026038-A,,
+Invoice Date,14 Jun 2026,,
+Bill To,Riverside Medical Center,,
+Currency,GBP,,
+,,,
+Description,Quantity,Unit Price,Amount
+A4 copy paper (box),1,22.5,22.5
+Business cards (500 pcs),2,81.5,163.0
+Network switch 24-port,1,312.5,312.5
+Translation services,3,340.0,1020.0
+Logo design,4,783.0,3132.0
+Consulting hours,5,92.5,462.5
+Laser printer toner,1,130.0,130.0
+USB-C docking station,10,168.5,1685.0
+,,,
+,,Subtotal,6977.5
+,,Tax (5%),346.38
+,,Total,7323.88
